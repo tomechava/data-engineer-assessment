@@ -1,0 +1,75 @@
+Table companies {
+  company_id integer [pk, increment]
+  company_name text [unique, not null]
+}
+
+Table locations {
+  location_id integer [pk, increment]
+  raw_location text [not null]
+  country text
+
+  indexes {
+    (raw_location, country) [unique]
+  }
+}
+
+Table platforms {
+  platform_id integer [pk, increment]
+  platform_name text [unique, not null]
+}
+
+Table schedule_types {
+  schedule_type_id integer [pk, increment]
+  type_name text [unique, not null]
+}
+
+Table salary_rates {
+  salary_rate_id integer [pk, increment]
+  rate_name text [unique, not null]
+}
+
+Table skill_types {
+  skill_type_id integer [pk, increment]
+  type_name text [unique, not null]
+}
+
+Table skills {
+  skill_id integer [pk, increment]
+  skill_name text [unique, not null]
+  skill_type_id integer [ref: > skill_types.skill_type_id, not null]
+}
+
+Table jobs {
+  job_id integer [pk, increment]
+  job_title text
+  job_title_short text
+  company_id integer [ref: > companies.company_id]
+  location_id integer [ref: > locations.location_id]
+  platform_id integer [ref: > platforms.platform_id]
+  salary_rate_id integer [ref: > salary_rates.salary_rate_id]
+  job_work_from_home boolean
+  job_posted_date timestamp
+  job_no_degree_mention boolean
+  job_health_insurance boolean
+  salary_year_avg numeric
+  salary_hour_avg numeric
+  search_location text
+}
+
+Table job_skills {
+  job_id integer [ref: > jobs.job_id]
+  skill_id integer [ref: > skills.skill_id]
+
+  indexes {
+    (job_id, skill_id) [pk]
+  }
+}
+
+Table job_schedule_types {
+  job_id integer [ref: > jobs.job_id]
+  schedule_type_id integer [ref: > schedule_types.schedule_type_id]
+
+  indexes {
+    (job_id, schedule_type_id) [pk]
+  }
+}
