@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: companies
+    columns:
+      - name: company_id
+        tests: [not_null, unique]
+      - name: company_name
+        tests: [not_null, unique]
+
+  - name: locations
+    columns:
+      - name: location_id
+        tests: [not_null, unique]
+      - name: raw_location
+        tests: [not_null]
+
+  - name: platforms
+    columns:
+      - name: platform_id
+        tests: [not_null, unique]
+      - name: platform_name
+        tests: [not_null, unique]
+
+  - name: salary_rates
+    columns:
+      - name: salary_rate_id
+        tests: [not_null, unique]
+      - name: rate_name
+        tests:
+          - not_null
+          - unique
+          - accepted_values:
+              arguments:
+                values: ['day', 'hour', 'month', 'week', 'year']
+
+  - name: schedule_types
+    columns:
+      - name: schedule_type_id
+        tests: [not_null, unique]
+      - name: type_name
+        tests: [not_null, unique]
+
+  - name: skill_types
+    columns:
+      - name: skill_type_id
+        tests: [not_null, unique]
+      - name: type_name
+        tests: [not_null, unique]
+
+  - name: skills
+    columns:
+      - name: skill_id
+        tests: [not_null, unique]
+      - name: skill_name
+        tests: [not_null, unique]
+      - name: skill_type_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('skill_types')
+                field: skill_type_id
+
+  - name: jobs
+    columns:
+      - name: job_id
+        tests: [not_null, unique]
+      - name: job_posted_date
+        tests: [not_null]
+      - name: company_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('companies')
+                field: company_id
+      - name: location_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('locations')
+                field: location_id
+      - name: platform_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('platforms')
+                field: platform_id
+      - name: salary_rate_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('salary_rates')
+                field: salary_rate_id
+
+  - name: job_skills
+    columns:
+      - name: job_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('jobs')
+                field: job_id
+      - name: skill_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('skills')
+                field: skill_id
+
+  - name: job_schedule_types
+    columns:
+      - name: job_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('jobs')
+                field: job_id
+      - name: schedule_type_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('schedule_types')
+                field: schedule_type_id
