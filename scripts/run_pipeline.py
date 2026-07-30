@@ -12,6 +12,7 @@ def run_dbt_command(*args: str) -> int:
     result = subprocess.run(
         ["uv", "run", "dbt", *args, "--profiles-dir", "."],
         cwd=DBT_PROJECT_DIR,
+        check=False,
     )
     return result.returncode
 
