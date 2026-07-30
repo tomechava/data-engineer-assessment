@@ -60,8 +60,11 @@ def load_raw_jobs(csv_path: Path = CSV_PATH) -> int:
     engine = create_engine(engine_url)
 
     with engine.begin() as conn:
-        
         conn.execute(text(CREATE_RAW_TABLE_SQL))
+        # data_jobs.csv is a full static snapshot, not an incremental feed, so
+        # each run reloads everything from scratch (full refresh) rather than
+        # appending on top of a previous run.
+        conn.execute(text("TRUNCATE TABLE raw_jobs RESTART IDENTITY;"))
 
     total_rows = 0
     for chunk_num, chunk in enumerate(pd.read_csv(csv_path, chunksize=CSV_READ_CHUNK_SIZE), start=1):

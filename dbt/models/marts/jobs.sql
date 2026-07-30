@@ -1,9 +1,3 @@
--- Materialized as a view (not the marts default of table) to stay within
--- the Neon free tier's 512 MB storage limit, which doesn't have room for
--- both this table and the job_skills/job_schedule_types bridge tables.
--- The joins here are cheap FK lookups, so the query-time cost is negligible.
-{{ config(materialized='view') }}
-
 select
     stg.row_id as job_id,
     stg.job_title,
