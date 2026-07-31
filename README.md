@@ -28,7 +28,7 @@ data_jobs.csv
 
   - There were two separate columns describing a job's skills, and it turned out one was always just a reshaped version of the other. Rather than build logic to keep both in sync, only one of them actually gets used downstream.
 
-- **Postgres runs through Docker Compose**, which is what the assessment asks for. Everything needed to connect to it comes from environment variables, so there's nothing sensitive sitting in the code itself.
+- **Postgres runs through Docker Compose**, which is what the assessment asks for, and everything needed to connect to it comes from environment variables, so there's nothing sensitive sitting in the code itself. It was actually validated against Neon (managed Postgres) instead, since this machine can't run WSL2/Docker Desktop. That's also the reason the orchestration bonus was skipped in favor of `scripts/run_pipeline.py`.
 
 Dependencies are managed with uv: fast installs, a deterministic lockfile, and a `requirements.txt` export so the project still works for anyone not using uv.
 
